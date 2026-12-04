@@ -8,7 +8,17 @@ const state = vi.hoisted(() => ({
 
 vi.mock('@/core/db/client', () => ({ db: {} }));
 vi.mock('@/lib/supabase/server', () => ({
-  createClient: async () => ({ auth: { getUser: async () => ({ data: { user: state.user }, error: null }) } }),
+  createClient: async () => ({
+    auth: {
+      getUser: async () => ({ data: { user: state.user }, error: null }),
+      exchangeCodeForSession: async (code: string) =>
+        code === 'good' ? { data: { user: state.user }, error: null } : { data: {}, error: new Error('bad code') },
+    },
+  }),
+}));
+vi.mock('@/modules/auth/actions', async (importActual) => ({
+  ...(await importActual<typeof import('@/modules/auth/actions')>()),
+  syncOAuthUser: vi.fn(async () => {}),
 }));
 vi.mock('@/core/auth', async (importActual) => ({
   ...(await importActual<typeof import('@/core/auth')>()),
@@ -114,6 +124,40 @@ describe('allowed', () => {
     const [project] = res.body.data as Array<{ createdAt: Date }>;
     expect(project.createdAt).toBeInstanceOf(Date);
     expect(project.createdAt.toISOString()).toBe('2024-05-01T10:00:00.000Z');
+  });
+});
+
+describe('security fixes', () => {
+  const get = (path: string, headers: Record<string, string> = {}) =>
+    fetch(app.url + path, { headers, redirect: 'manual' });
+
+  it('RAG backfill needs the shared secret (item 1)', async () => {
+    vi.stubEnv('RAG_BACKFILL_SECRET', 's3cret');
+    expect((await get('/api/rag/backfill')).status).toBe(401);
+    expect((await get('/api/rag/backfill', { 'x-backfill-secret': 'wrong!' })).status).toBe(401);
+    vi.stubEnv('RAG_BACKFILL_SECRET', '');
+    expect((await get('/api/rag/backfill', { 'x-backfill-secret': '' })).status).toBe(401);
+    vi.unstubAllEnvs();
+  });
+
+  it.each([null, 'member'] as const)('GitHub OAuth start refuses role %s (item 3)', async (role) => {
+    state.role = role;
+    expect((await get('/api/auth/github/start?projectId=p1')).status).toBe(403);
+  });
+
+  it.each([
+    ['@evil.com', '/dashboard'],
+    ['//evil.com', '/dashboard'],
+    ['/projects/p1/board', '/projects/p1/board'],
+  ])('auth callback next=%s redirects to %s (item 5)', async (next, path) => {
+    const res = await get(`/auth/callback?code=good&next=${encodeURIComponent(next)}`);
+    expect(res.status).toBe(307);
+    expect(res.headers.get('location')).toBe(app.url + path);
+  });
+
+  it('auth callback with a bad code goes to sign-in with a message (item 7)', async () => {
+    const res = await get('/auth/callback?code=bad');
+    expect(res.headers.get('location')?.startsWith(`${app.url}/sign-in?error=`)).toBe(true);
   });
 });
 

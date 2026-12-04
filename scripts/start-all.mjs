@@ -1,4 +1,5 @@
 import { spawn } from 'child_process';
+import { randomBytes } from 'crypto';
 import { config } from 'dotenv';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -8,6 +9,8 @@ const root = resolve(__dirname, '..');
 
 // Load .env
 config({ path: resolve(root, '.env') });
+// /api/rag/backfill only answers requests with this secret; the dev server inherits it.
+process.env.RAG_BACKFILL_SECRET ||= randomBytes(32).toString('hex');
 
 const QDRANT_URL = process.env.QDRANT_URL || 'http://localhost:6333';
 const APP_URL = process.env.VITE_APP_URL || 'http://localhost:3000';
@@ -147,7 +150,9 @@ async function main() {
     // Trigger backfill
     try {
       log('rag', 'Running RAG backfill (syncing tasks to Qdrant)...');
-      const res = await fetch(`${APP_URL}/api/rag/backfill`);
+      const res = await fetch(`${APP_URL}/api/rag/backfill`, {
+        headers: { 'x-backfill-secret': process.env.RAG_BACKFILL_SECRET },
+      });
       if (res.ok) {
         const data = await res.json();
         if (data.skipped) {

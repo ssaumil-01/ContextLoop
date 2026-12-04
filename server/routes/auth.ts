@@ -27,16 +27,19 @@ authRouter.get('/auth/callback', async (req, res) => {
   const origin = publicOrigin(req);
   const code = typeof req.query.code === 'string' ? req.query.code : null;
   // if "next" is in search params, use it as the redirection URL after successful sign in
-  const next = typeof req.query.next === 'string' ? req.query.next : '/dashboard';
+  // Only same-site paths: `next=@evil.com` would otherwise send the user to evil.com.
+  const next = auth.safeNext(req.query.next);
 
   if (code) {
     const supabase = await createClient();
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
+      await auth.syncOAuthUser(data.user);
       return res.redirect(307, `${origin}${next}`);
     }
   }
 
-  // return the user to an error page with instructions
-  res.redirect(307, `${origin}/auth/auth-code-error`);
+  // Back to sign-in with a message (there is no separate error page).
+  const message = 'Sign-in link is invalid or has expired. Please try again.';
+  res.redirect(307, `${origin}/sign-in?error=${encodeURIComponent(message)}`);
 });

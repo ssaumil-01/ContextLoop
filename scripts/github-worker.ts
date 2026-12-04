@@ -60,7 +60,7 @@ const worker = new Worker<GitHubQueueJobData>(
 
           for (const match of matches) {
             if (match.confidence >= 0.9) {
-              await updateTask(match.taskId, { status: 'done' }, data.ownerUserId);
+              await updateTask(match.taskId, data.projectId, { status: 'done' }, data.ownerUserId);
               await db.insert(githubTaskMatches).values({
                 id: crypto.randomUUID(),
                 projectId: data.projectId,

@@ -361,15 +361,9 @@ Enforced on every project endpoint. See [Known Limitations](#known-limitations) 
 
 ## Known Limitations
 
-Known issues, **not fixed yet**:
+Still open:
 
-- `GET /api/rag/backfill` needs no login.
-- Task update/move/delete check the role on the URL's project but the query matches only the task id (cross-project edits possible with a known task id).
-- GitHub OAuth start/callback do not check project membership.
-- Chat job status does not check that the job belongs to the project.
-- `/auth/callback` does not validate `next` (likely open redirect) and sends errors to `/auth/auth-code-error`, which does not exist.
-- Google-only users never get a `users` row (likely blocks project creation unless a database trigger exists).
-- `npm run lint` reports 5 errors.
+- `npm audit` reports 15 vulnerabilities that need major dependency upgrades (`drizzle-orm`, `drizzle-kit`, `zod`, `nodemailer`, `vitest`).
 - The client bundle is a single ~2 MB file (no route-level code splitting yet).
 
 ---

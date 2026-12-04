@@ -1,4 +1,4 @@
-import { desc, eq } from 'drizzle-orm';
+import { and, desc, eq } from 'drizzle-orm';
 import { db } from '../client';
 import { tasks, taskEvents, users } from '../schema';
 import type { Task, TaskStatus } from '../schema';
@@ -31,6 +31,11 @@ export async function getTasksByProject(projectId: string): Promise<Task[]> {
 export async function getTaskById(taskId: string): Promise<Task | null> {
   const result = await db.select().from(tasks).where(eq(tasks.id, taskId)).limit(1);
   return result[0] ?? null;
+}
+
+/** Matches a task only inside its project, so a role on one project cannot reach another's tasks. */
+function inProject(taskId: string, projectId: string) {
+  return and(eq(tasks.id, taskId), eq(tasks.projectId, projectId));
 }
 
 /**
@@ -105,6 +110,7 @@ export async function createTask(
  */
 export async function updateTask(
   taskId: string,
+  projectId: string,
   data: {
     title?: string;
     description?: string;
@@ -120,7 +126,7 @@ export async function updateTask(
       ...data,
       updatedAt: new Date(),
     })
-    .where(eq(tasks.id, taskId))
+    .where(inProject(taskId, projectId))
     .returning();
 
   if (updated) {
@@ -137,9 +143,12 @@ export async function updateTask(
 }
 
 /**
- * Delete a task and log a "deleted" event.
+ * Delete a task and log a "deleted" event. Returns false when the task is not in the project.
  */
-export async function deleteTask(taskId: string, userId: string): Promise<void> {
+export async function deleteTask(taskId: string, projectId: string, userId: string): Promise<boolean> {
+  const [existing] = await db.select({ id: tasks.id }).from(tasks).where(inProject(taskId, projectId)).limit(1);
+  if (!existing) return false;
+
   // Log deletion before cascade removes the task
   await db.insert(taskEvents).values({
     id: generateId(),
@@ -148,7 +157,8 @@ export async function deleteTask(taskId: string, userId: string): Promise<void> 
     userId,
   });
 
-  await db.delete(tasks).where(eq(tasks.id, taskId));
+  await db.delete(tasks).where(inProject(taskId, projectId));
+  return true;
 }
 
 /**
@@ -156,12 +166,13 @@ export async function deleteTask(taskId: string, userId: string): Promise<void> 
  */
 export async function moveTask(
   taskId: string,
+  projectId: string,
   newStatus: TaskStatus,
   userId: string
 ): Promise<Task | null> {
   // Get the old status first
   const existing = await getTaskById(taskId);
-  if (!existing) return null;
+  if (!existing || existing.projectId !== projectId) return null;
 
   const oldStatus = existing.status;
 
@@ -171,7 +182,7 @@ export async function moveTask(
       status: newStatus,
       updatedAt: new Date(),
     })
-    .where(eq(tasks.id, taskId))
+    .where(inProject(taskId, projectId))
     .returning();
 
   if (updated) {

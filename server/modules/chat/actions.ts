@@ -214,7 +214,9 @@ export async function getChatJobStatus(
     const user = await getAuthUser();
     await requireRole(user.id, projectId, 'member');
     const job = await getAIQueue().getJob(jobId);
-    if (!job) return { success: false, error: 'Job not found' };
+    // Only the sender may read the reply, and only through the job's own project.
+    const ownJob = job?.data.kind === 'chat' && job.data.projectId === projectId && job.data.userId === user.id;
+    if (!job || !ownJob) return { success: false, error: 'Job not found' };
     const state = await job.getState();
     const returnValue = state === 'completed' ? await job.returnvalue : undefined;
     return {

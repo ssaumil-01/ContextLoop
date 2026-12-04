@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
-import { claimPendingInvitations } from '@/core/db/queries'
+import { claimPendingInvitations, getUserById, upsertUser } from '@/core/db/queries'
+import type { User as AuthUser } from '@supabase/supabase-js'
 import type { ApiResponse } from '@/types'
 
 /**
@@ -8,7 +9,7 @@ import type { ApiResponse } from '@/types'
  */
 export type AuthResult = ApiResponse<{ redirectTo: string }>
 
-function safeNext(raw: unknown): string {
+export function safeNext(raw: unknown): string {
   const value = typeof raw === 'string' ? raw : ''
   if (value.startsWith('/') && !value.startsWith('//')) return value
   return '/dashboard'
@@ -76,6 +77,28 @@ export async function signInWithGoogle(input: { next?: string }, origin: string)
 
   // Same as before: no URL and no error leaves the user where they are.
   return failure('Could not authenticate with Google', '/sign-in')
+}
+
+/**
+ * OAuth (Google) sign-ins skip signup(), so create their `users` row (and claim invites)
+ * on first sign-in, as signup() does. Projects and memberships reference `users`.
+ */
+export async function syncOAuthUser(user: AuthUser): Promise<void> {
+  if (!user.email) return
+  const meta = user.user_metadata ?? {}
+  // A failed sync must not block the sign-in itself.
+  try {
+    if (await getUserById(user.id)) return
+    await upsertUser({
+      id: user.id,
+      email: user.email,
+      name: meta.full_name || meta.name || user.email.split('@')[0],
+      avatarUrl: meta.avatar_url,
+    })
+    await claimPendingInvitations(user.id, user.email)
+  } catch (error) {
+    console.error('Failed to sync OAuth user to public table:', error)
+  }
 }
 
 export async function signup(input: { name: string; email: string; password: string; next?: string }): Promise<AuthResult> {

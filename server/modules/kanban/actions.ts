@@ -76,6 +76,7 @@ export async function updateTask(input: UpdateTaskInput): Promise<ApiResponse<Ta
     await requireRole(user.id, input.projectId, 'member');
     const task = await dbUpdateTask(
       input.id,
+      input.projectId,
       {
         title: input.title,
         description: input.description,
@@ -105,7 +106,9 @@ export async function deleteTask(
   try {
     const user = await getAuthUser();
     await requireRole(user.id, projectId, 'admin');
-    await dbDeleteTask(taskId, user.id);
+    if (!(await dbDeleteTask(taskId, projectId, user.id))) {
+      return { success: false, error: 'Task not found' };
+    }
     after(() => deleteTaskVector(taskId).catch((e) => console.error('Vector delete failed:', e)));
     return { success: true };
   } catch (error) {
@@ -122,7 +125,7 @@ export async function moveTask(
   try {
     const user = await getAuthUser();
     await requireRole(user.id, projectId, 'member');
-    const task = await dbMoveTask(taskId, newStatus, user.id);
+    const task = await dbMoveTask(taskId, projectId, newStatus, user.id);
 
     if (!task) {
       return { success: false, error: 'Task not found' };

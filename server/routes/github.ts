@@ -4,7 +4,7 @@ import { eq } from 'drizzle-orm';
 import { handle, parse, publicOrigin } from '@/lib/http';
 import { getRequestContext } from '@/lib/request-context';
 import { requireRole } from '@/middleware/auth';
-import { getAuthUser } from '@/core/auth';
+import { getAuthUser, getMembership, hasRole } from '@/core/auth';
 import { db } from '@/core/db/client';
 import { githubConnections } from '@/core/db/schema';
 import * as github from '@/modules/github/actions';
@@ -59,9 +59,15 @@ const oauthCookie = {
   maxAge: 600 * 1000, // 10 minutes (Express uses milliseconds)
 };
 
+// Same role as the other connection changes (disconnect, select repo, reindex).
+const isProjectAdmin = async (userId: string, projectId: string) =>
+  hasRole(await getMembership(userId, projectId), 'admin');
+const FORBIDDEN = 'Forbidden: insufficient project permissions.';
+
 githubRouter.get('/api/auth/github/start', async (req, res) => {
+  let user;
   try {
-    await getAuthUser();
+    user = await getAuthUser();
   } catch {
     return res.redirect(307, `${publicOrigin(req)}/sign-in`);
   }
@@ -69,6 +75,9 @@ githubRouter.get('/api/auth/github/start', async (req, res) => {
   const projectId = typeof req.query.projectId === 'string' ? req.query.projectId : '';
   if (!projectId) {
     return res.status(400).json({ error: 'projectId is required' });
+  }
+  if (!(await isProjectAdmin(user.id, projectId))) {
+    return res.status(403).json({ error: FORBIDDEN });
   }
 
   const state = randomBytes(16).toString('hex');
@@ -103,6 +112,9 @@ githubRouter.get('/api/auth/github/callback', async (req, res) => {
   }
   if (!projectId) {
     return res.status(400).json({ error: 'Missing project context' });
+  }
+  if (!(await isProjectAdmin(user.id, projectId))) {
+    return res.status(403).json({ error: FORBIDDEN });
   }
 
   let accessToken: string;

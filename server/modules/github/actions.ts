@@ -209,7 +209,7 @@ export async function selectRepo(
           for (const match of matched) {
             if (match.confidence >= 0.9) {
               if (closedSet.has(match.taskId)) continue;
-              await updateTask(match.taskId, { status: 'done' }, user.id);
+              await updateTask(match.taskId, projectId, { status: 'done' }, user.id);
               closedSet.add(match.taskId);
               await db.insert(githubTaskMatches).values({
                 id: crypto.randomUUID(),
@@ -410,7 +410,7 @@ export async function reviewTaskMatch(input: {
     if (!match) return { success: false, error: 'Pending match not found' };
 
     if (input.decision === 'approve') {
-      await updateTask(match.taskId, { status: 'done' }, user.id);
+      await updateTask(match.taskId, input.projectId, { status: 'done' }, user.id);
     }
     await db
       .update(githubTaskMatches)

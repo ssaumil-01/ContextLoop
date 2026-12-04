@@ -298,7 +298,7 @@ Describe your project goals here.
                   }}
                 >
                   <SkipForward className="h-4 w-4" />
-                  Skip for now — I'll do this later
+                  Skip for now — I&apos;ll do this later
                 </Button>
               </div>
             )}

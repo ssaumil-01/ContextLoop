@@ -110,6 +110,12 @@ export async function createInviteAction(input: {
       return { success: false, error: 'Please enter a valid email address' };
     }
 
+    // Checked before the revoke below, so a rejected request changes nothing.
+    const role: MemberRole = input.role ?? 'member';
+    if (role === 'owner') {
+      return { success: false, error: 'Cannot invite as owner' };
+    }
+
     // Reject if email already belongs to a current member.
     const [existingUser] = await db
       .select({ id: users.id })
@@ -146,11 +152,6 @@ export async function createInviteAction(input: {
           eq(projectInvitations.status, 'pending'),
         ),
       );
-
-    const role: MemberRole = input.role ?? 'member';
-    if (role === 'owner') {
-      return { success: false, error: 'Cannot invite as owner' };
-    }
 
     const invite = await createInvitation({
       projectId: input.projectId,

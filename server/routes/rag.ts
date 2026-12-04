@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'node:crypto';
 import { Router } from 'express';
 import { db } from '@/core/db/client';
 import { tasks } from '@/core/db/schema';
@@ -6,8 +7,19 @@ import { getQdrantClient, ensureCollection, COLLECTION_NAME } from '@/modules/ra
 
 export const ragRouter = Router();
 
-// Still unauthenticated. start-all.mjs relies on it.
+/** True when the request carries RAG_BACKFILL_SECRET (start-all.mjs generates one per run). */
+export function hasBackfillSecret(header: string | undefined, secret = process.env.RAG_BACKFILL_SECRET) {
+  if (!secret || !header) return false;
+  const a = Buffer.from(header);
+  const b = Buffer.from(secret);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+// Re-embeds every task of every project, so it needs the shared secret, not a user session.
 ragRouter.get('/api/rag/backfill', async (req, res) => {
+  if (!hasBackfillSecret(req.get('x-backfill-secret'))) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
   try {
     const force = req.query.force === 'true';
 
