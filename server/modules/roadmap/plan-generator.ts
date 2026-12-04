@@ -1,5 +1,6 @@
 import type { PlanSection } from '@/core/db/schema';
 import { parsePlanToSections, sectionsToMarkdown } from './plan-parser';
+import { DEFAULT_GEMINI_CHAT_MODEL } from '@/core/ai/models';
 
 // ─── LLM Config (same pattern as architect/graph.ts) ─────────────────────────
 
@@ -12,7 +13,7 @@ function getLLMConfig() {
       baseUrl:
         process.env.GEMINI_BASE_URL ||
         'https://generativelanguage.googleapis.com/v1beta/openai',
-      model: process.env.GEMINI_CHAT_MODEL || 'gemini-2.5-flash',
+      model: process.env.GEMINI_CHAT_MODEL || DEFAULT_GEMINI_CHAT_MODEL,
     };
   }
 

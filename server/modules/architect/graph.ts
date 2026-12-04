@@ -1,5 +1,6 @@
 import { StateGraph, Annotation, END } from '@langchain/langgraph';
 import { consumeRedisFixedWindowLimit } from '@/core/redis/rate-limit';
+import { DEFAULT_GEMINI_CHAT_MODEL } from '@/core/ai/models';
 import { architectPrompts } from './prompts';
 import {
   ArchitectOutputSchema,
@@ -43,7 +44,7 @@ function getLLMConfig() {
       baseUrl:
         process.env.GEMINI_BASE_URL ||
         'https://generativelanguage.googleapis.com/v1beta/openai',
-      model: process.env.GEMINI_CHAT_MODEL || 'gemini-2.5-flash',
+      model: process.env.GEMINI_CHAT_MODEL || DEFAULT_GEMINI_CHAT_MODEL,
     };
   }
 

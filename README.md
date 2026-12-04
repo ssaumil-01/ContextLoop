@@ -185,7 +185,7 @@ OPENAI_BASE_URL=https://api.openai.com/v1
 ```env
 AI_PROVIDER=gemini
 GEMINI_API_KEY=...
-GEMINI_CHAT_MODEL=gemini-2.0-flash
+GEMINI_CHAT_MODEL=gemini-3.1-flash-lite
 GEMINI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
 ```
 

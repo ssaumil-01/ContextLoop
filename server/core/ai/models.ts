@@ -1,3 +1,7 @@
+// Used by chat, the Architect Agent and roadmap generation when GEMINI_CHAT_MODEL is unset.
+// Google retires model names; check the available ones with GET /v1beta/models.
+export const DEFAULT_GEMINI_CHAT_MODEL = 'gemini-3.1-flash-lite';
+
 export type SupportedModelProvider = "openai" | "anthropic" | "gemini";
 
 type ModelConfig = {
@@ -24,7 +28,7 @@ export function getModel(provider: SupportedModelProvider) {
     const apiKey = process.env.GEMINI_API_KEY || '';
     return {
       provider,
-      model: process.env.GEMINI_CHAT_MODEL || 'gemini-2.0-flash',
+      model: process.env.GEMINI_CHAT_MODEL || DEFAULT_GEMINI_CHAT_MODEL,
       baseUrl:
         process.env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai',
       apiKey,
