@@ -115,7 +115,7 @@ Modern software teams juggle three disconnected surfaces — an **issue tracker*
 
 ### Prerequisites
 
-- Node.js ≥ 20
+- Node.js ≥ 22.12 (the test runner, Vitest 5, needs it)
 - PostgreSQL database (Supabase recommended)
 - Qdrant instance (local Docker or Qdrant Cloud)
 - At least one AI provider API key (OpenAI, Gemini, or Anthropic)
@@ -363,7 +363,7 @@ Enforced on every project endpoint. See [Known Limitations](#known-limitations) 
 
 Still open:
 
-- `npm audit` reports 15 vulnerabilities that need major dependency upgrades (`drizzle-orm`, `drizzle-kit`, `zod`, `nodemailer`, `vitest`).
+- `npm audit` reports 5 moderate findings in `glob`, used only by ESLint 8's cache (not reachable at runtime). Clearing them needs the move to ESLint 9 and its flat config.
 - The client bundle is a single ~2 MB file (no route-level code splitting yet).
 
 ---
