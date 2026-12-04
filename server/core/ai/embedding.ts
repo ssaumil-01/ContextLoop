@@ -27,6 +27,8 @@ export async function generateEmbedding(input: string): Promise<number[]> {
     body: JSON.stringify({
       model: `models/${model}`,
       content: { parts: [{ text: input }] },
+      // Must match the Qdrant collection size (rag/qdrant.ts); without it Gemini returns 3072.
+      outputDimensionality: Number(process.env.EMBEDDING_DIMENSIONS || 768),
     }),
   });
 
