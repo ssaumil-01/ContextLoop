@@ -5,6 +5,7 @@ import { AI_QUEUE_NAME, type AIQueueJobData } from '../server/core/queue/ai-queu
 import { generateChatCompletion } from '../server/core/ai/chat';
 import { saveChatMessage, createAiEvaluation, saveGeneration } from '../server/core/db/queries';
 import { runArchitectGraph } from '../server/modules/architect/graph';
+import { AI_FAILED_REPLY, saveFailureReply } from '../server/modules/chat/fallback';
 
 const worker = new Worker<AIQueueJobData>(
   AI_QUEUE_NAME,
@@ -12,11 +13,21 @@ const worker = new Worker<AIQueueJobData>(
     const data = job.data;
 
     if (data.kind === 'chat') {
-      const completion = await generateChatCompletion({
-        message: data.message,
-        history: data.history,
-        systemPrompt: data.systemPrompt,
-      });
+      let completion;
+      try {
+        completion = await generateChatCompletion({
+          message: data.message,
+          history: data.history,
+          systemPrompt: data.systemPrompt,
+        });
+      } catch (error) {
+        // Last attempt: leave a reply in the history before the job is marked failed,
+        // so the chat (which reloads the history when the job ends) shows it.
+        if (job.attemptsMade + 1 >= (job.opts.attempts ?? 1)) {
+          await saveFailureReply(data.projectId, data.message, AI_FAILED_REPLY, error);
+        }
+        throw error;
+      }
 
       const assistantMessage = await saveChatMessage({
         projectId: data.projectId,

@@ -8,6 +8,7 @@ import {
 import { consumeRedisFixedWindowLimit } from '@/core/redis/rate-limit';
 import { enqueueChatJob, getAIQueue } from '@/core/queue/ai-queue';
 import { retrieveRelevantTasks } from '@/modules/rag/retriever';
+import { QUEUE_FAILED_REPLY, saveFailureReply } from './fallback';
 
 const RATE_LIMIT_PER_WINDOW = Number(process.env.CHAT_RATE_LIMIT_REQUESTS || 20);
 const RATE_LIMIT_WINDOW_MINUTES = Number(process.env.CHAT_RATE_LIMIT_WINDOW_MINUTES || 1);
@@ -167,23 +168,7 @@ export async function sendChatMessage(
         systemPrompt,
       });
     } catch (error) {
-      const fallback = 'I could not queue a response right now. Please try again in a moment.';
-      await saveChatMessage({
-        projectId,
-        userId: null,
-        role: 'assistant',
-        content: fallback,
-        metrics: {
-          provider: (process.env.AI_PROVIDER || 'openai').toLowerCase(),
-          model: process.env.AI_CHAT_MODEL || 'unknown',
-          prompt: message,
-          response: fallback,
-          latencyMs: 0,
-          retryCount: 0,
-          errorStatus: true,
-          errorMessage: error instanceof Error ? error.message : 'Queue unavailable',
-        },
-      });
+      await saveFailureReply(projectId, message, QUEUE_FAILED_REPLY, error instanceof Error ? error : 'Queue unavailable');
 
       return {
         success: false,

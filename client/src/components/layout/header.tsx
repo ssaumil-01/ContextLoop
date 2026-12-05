@@ -2,13 +2,14 @@ import { Link, useLocation } from 'react-router-dom';
 import { ChevronRight, Menu } from 'lucide-react';
 import { UserNav } from '@/components/layout/user-nav';
 import { Button } from '@/components/ui/button';
-import { useCurrentProject } from '@/modules/projects/hooks/use-projects';
+import { useCurrentProject, useProjects } from '@/modules/projects/hooks/use-projects';
 import { useUIStore } from '@/stores/ui-store';
 import { cn } from '@/lib/utils';
 
 export function Header() {
   const { pathname } = useLocation();
   const { sidebarOpen, toggleSidebar } = useUIStore();
+  const { projects } = useProjects();
   const currentProject = useCurrentProject();
 
   // Parse pathname to generate breadcrumbs
@@ -26,10 +27,10 @@ export function Header() {
         return;
       }
 
-      // Handle project ID segment
-      if (segments[index - 1] === 'projects' && currentProject) {
+      // Project ID segment: the project named in the URL (never the raw id)
+      if (segments[index - 1] === 'projects') {
         breadcrumbs.push({
-          label: currentProject.name,
+          label: projects.find((p) => p.id === segment)?.name ?? 'Project',
           href: currentPath,
         });
         return;

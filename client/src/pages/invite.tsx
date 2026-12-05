@@ -25,11 +25,13 @@ export default function InviteAcceptPage() {
   // StrictMode runs effects twice in development; a second accept would report "unavailable".
   const acceptStarted = useRef(false);
   useEffect(() => {
+    // Already accepted (sign-up claims the invite): the project list must include it.
+    if (lookup.data?.state === 'accepted') queryClient.invalidateQueries({ queryKey: ['projects'] });
     if (lookup.data?.state === 'ready' && !acceptStarted.current) {
       acceptStarted.current = true;
       accept.mutate();
     }
-  }, [lookup.data, accept]);
+  }, [lookup.data, accept, queryClient]);
 
   if (lookup.isPending) return null;
   if (lookup.isError) {

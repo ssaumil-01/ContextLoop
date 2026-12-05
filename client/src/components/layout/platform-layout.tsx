@@ -1,8 +1,10 @@
-import { useLocation, useOutlet } from 'react-router-dom';
+import { useEffect } from 'react';
+import { matchPath, useLocation, useOutlet } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Sidebar } from '@/components/layout/sidebar';
 import { Header } from '@/components/layout/header';
 import { useUIStore } from '@/stores/ui-store';
+import { useProjectsStore } from '@/stores/projects-store';
 import { cn } from '@/lib/utils';
 
 export function PlatformLayout() {
@@ -10,6 +12,13 @@ export function PlatformLayout() {
   const { pathname } = useLocation();
   // useOutlet (not <Outlet/>) freezes the outgoing page while AnimatePresence plays its exit.
   const outlet = useOutlet();
+
+  // The URL decides the open project, so a deep link (or a fresh browser) selects it too.
+  const urlProjectId = matchPath('/projects/:projectId/*', pathname)?.params.projectId;
+  const setCurrentProject = useProjectsStore((s) => s.setCurrentProject);
+  useEffect(() => {
+    if (urlProjectId) setCurrentProject(urlProjectId);
+  }, [urlProjectId, setCurrentProject]);
 
   return (
     <div className="relative flex h-screen overflow-hidden">
