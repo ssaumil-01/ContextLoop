@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { MessageList } from './message-list';
 import { MessageInput } from './message-input';
 import { SuggestedQuestions } from './suggested-questions';
@@ -12,14 +11,12 @@ interface ChatContainerProps {
 export function ChatContainer({ projectId }: ChatContainerProps) {
   const { messages, sendMessage, isLoading } = useChat(projectId);
   const mounted = useMounted();
-  const [inputValue, setInputValue] = useState('');
 
   const handleSendMessage = async (message: string) => {
     await sendMessage(message);
   };
 
   const handleQuestionClick = (question: string) => {
-    setInputValue(question);
     handleSendMessage(question);
   };
 

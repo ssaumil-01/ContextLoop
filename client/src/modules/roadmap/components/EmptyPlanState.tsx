@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Bot, FileText, Loader2, Sparkles, ArrowLeft, ArrowRight, Send } from 'lucide-react';
+import { Bot, FileText, Loader2, Sparkles, ArrowLeft, Send } from 'lucide-react';
 
 type Props = {
   onGenerate: (userPrompt?: string) => Promise<void>;

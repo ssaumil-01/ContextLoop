@@ -87,7 +87,7 @@ export function CreateTaskForm({
       } else {
         toast.error(result.error || 'Failed to create task');
       }
-    } catch (error) {
+    } catch {
       toast.error('An error occurred while creating the task');
     } finally {
       setIsSubmitting(false);

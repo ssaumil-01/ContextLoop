@@ -1,5 +1,4 @@
 import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import type { TaskGenerationResponse } from '@/types';
 import { Clock, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';

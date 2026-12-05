@@ -1,4 +1,4 @@
-import { eq, sql, and, gte } from 'drizzle-orm';
+import { eq, and, gte } from 'drizzle-orm';
 import { db } from '../client';
 import { tasks, taskEvents, users, projectMembers } from '../schema';
 import type { TaskStatus, TaskPriority } from '../schema';

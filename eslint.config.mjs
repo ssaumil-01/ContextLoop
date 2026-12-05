@@ -24,7 +24,11 @@ export default tseslint.config(
       ...reactHooks.configs.recommended.rules,
       'react/prop-types': 'off',
       'no-undef': 'off',
-      '@typescript-eslint/no-unused-vars': 'warn',
+      // A leading underscore marks a deliberately unused name (e.g. `ref: _ref, ...props` drops a prop).
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_', ignoreRestSiblings: true },
+      ],
     },
   },
   {

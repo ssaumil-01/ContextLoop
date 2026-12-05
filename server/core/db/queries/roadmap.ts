@@ -1,4 +1,4 @@
-import { eq, and, desc, lt } from 'drizzle-orm';
+import { eq, and, desc } from 'drizzle-orm';
 import { db } from '../client';
 import { implementationPlans } from '../schema';
 import type { ImplementationPlan, PlanSection } from '../schema';

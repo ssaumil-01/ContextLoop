@@ -4,7 +4,6 @@ import { Card } from '@/components/ui/card';
 import { TaskEditor } from './task-editor';
 import type { GeneratedTask } from '@/types';
 import { CheckCircle2, Circle, Lightbulb } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 interface GeneratedTasksListProps {
   tasks: GeneratedTask[];

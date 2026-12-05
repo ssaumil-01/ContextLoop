@@ -40,14 +40,12 @@ export function CreateProjectDialog({ open, onOpenChange }: Props) {
 
   // Step 2 state
   const [planMode, setPlanMode] = useState<PlanMode>('choose');
-  const [generatedContent, setGeneratedContent] = useState('');
   const [manualContent, setManualContent] = useState('');
   const [editableContent, setEditableContent] = useState('');
   const [isEditingGenerated, setIsEditingGenerated] = useState(false);
 
   // Shared state
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [createdProjectId, setCreatedProjectId] = useState<string | null>(null);
 
@@ -56,7 +54,6 @@ export function CreateProjectDialog({ open, onOpenChange }: Props) {
     setName('');
     setDescription('');
     setPlanMode('choose');
-    setGeneratedContent('');
     setManualContent('');
     setEditableContent('');
     setIsEditingGenerated(false);
@@ -106,7 +103,6 @@ export function CreateProjectDialog({ open, onOpenChange }: Props) {
   async function handleGenerateAI() {
     if (!createdProjectId) return;
     setPlanMode('generating');
-    setIsGenerating(true);
     setError(null);
 
     try {
@@ -116,7 +112,6 @@ export function CreateProjectDialog({ open, onOpenChange }: Props) {
       });
 
       if (result.success && result.data) {
-        setGeneratedContent(result.data.content);
         setEditableContent(result.data.content);
         setPlanMode('preview');
       } else {
@@ -126,8 +121,6 @@ export function CreateProjectDialog({ open, onOpenChange }: Props) {
     } catch {
       setError('Failed to generate plan');
       setPlanMode('choose');
-    } finally {
-      setIsGenerating(false);
     }
   }
 
