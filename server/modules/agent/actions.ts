@@ -85,7 +85,7 @@ export async function generateTasks(
     ].filter(Boolean).join('');
 
     const architectRateLimit = await consumeRedisFixedWindowLimit({
-      key: `nexus:architect-rate:${user.id}:${request.projectId}`,
+      key: `contextloop:architect-rate:${user.id}:${request.projectId}`,
       limit: Number(process.env.ARCHITECT_RATE_LIMIT_REQUESTS || 5),
       windowSeconds: Number(process.env.ARCHITECT_RATE_LIMIT_WINDOW_SECONDS || 300),
     });

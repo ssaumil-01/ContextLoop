@@ -59,7 +59,7 @@ function runProcess(cmd, args, tag) {
 // ── Pre-flight checks ───────────────────────────────────────────────────────
 
 async function preflight() {
-  console.log('\n\x1b[1m--- Nexus Platform: Starting All Services ---\x1b[0m\n');
+  console.log('\n\x1b[1m--- ContextLoop Platform: Starting All Services ---\x1b[0m\n');
 
   // 1. Check database
   log('db', 'Checking database connection...');

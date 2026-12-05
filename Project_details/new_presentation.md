@@ -1,20 +1,20 @@
-# Nexus Platform — New Semester Presentation
+# ContextLoop Platform — New Semester Presentation
 
 ## An AI-Augmented Project Intelligence Platform
 
 **Authors:** Priyam Garg, Lakshya Dhaka, Saikiran Phulari  
-**Repository:** Nexus  
+**Repository:** ContextLoop  
 **Technology:** Next.js 15, TypeScript, PostgreSQL/Supabase, Drizzle, Qdrant, LangGraph
 
 ---
 
 ## Slide 01: Title
 
-### Nexus Platform
+### ContextLoop Platform
 
 ### From AI-Augmented Project Management to Dependency-Aware Project Intelligence
 
-Nexus unifies:
+ContextLoop unifies:
 
 - Kanban task execution
 - AI-generated roadmaps
@@ -27,7 +27,7 @@ Nexus unifies:
 
 **Central message:**
 
-> Nexus connects what the team plans, what the team builds, and what the repository actually ships.
+> ContextLoop connects what the team plans, what the team builds, and what the repository actually ships.
 
 **Suggested visual:**
 
@@ -164,7 +164,7 @@ flowchart TB
 
 ## Slide 06: Previous Implementation — Shared RAG Memory
 
-Nexus uses three Qdrant collections:
+ContextLoop uses three Qdrant collections:
 
 | Collection | Contents |
 |---|---|
@@ -680,7 +680,7 @@ Generated task UI
 ### Example provider key
 
 ```text
-nexus:ai-provider:gemini
+contextloop:ai-provider:gemini
 ```
 
 ### Protected operations
@@ -736,4 +736,4 @@ This prevents one project or burst of chat requests from consuming provider capa
 
 ### Final takeaway
 
-> Nexus now connects planning, execution, code, dependencies, automation, and evaluation in one project intelligence platform.
+> ContextLoop now connects planning, execution, code, dependencies, automation, and evaluation in one project intelligence platform.

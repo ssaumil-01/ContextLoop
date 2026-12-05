@@ -1,13 +1,13 @@
-# Nexus Platform — New Features and Implementation Progress
+# ContextLoop Platform — New Features and Implementation Progress
 
-**Project:** Nexus — AI-Augmented Project Management Platform  
+**Project:** ContextLoop — AI-Augmented Project Management Platform  
 **Purpose:** Detailed record of the improvements implemented after the previous semester presentation.
 
 ---
 
 ## 1. Executive Summary
 
-The previous version of Nexus established the core AI project-management platform:
+The previous version of ContextLoop established the core AI project-management platform:
 
 - Kanban task management
 - AI chat with project context
@@ -19,7 +19,7 @@ The previous version of Nexus established the core AI project-management platfor
 - Analytics and AI narratives
 - Team invitations and role-based access
 
-The new implementation advances Nexus from an AI-enabled MVP toward a more reliable and production-oriented project intelligence platform.
+The new implementation advances ContextLoop from an AI-enabled MVP toward a more reliable and production-oriented project intelligence platform.
 
 The main advancements are:
 
@@ -36,7 +36,7 @@ The main advancements are:
 
 The new direction is:
 
-> Nexus does not only generate and synchronize project work. It now models dependencies, identifies priority chains, controls uncertain AI decisions, records operational events, and collects evidence about AI quality.
+> ContextLoop does not only generate and synchronize project work. It now models dependencies, identifies priority chains, controls uncertain AI decisions, records operational events, and collects evidence about AI quality.
 
 ---
 
@@ -804,7 +804,7 @@ PONG
 Create a temporary BullMQ job and confirm that BullMQ can serialize and write it to Redis:
 
 ```bash
-npx tsx -e "import 'dotenv/config'; import { Queue } from 'bullmq'; import IORedis from 'ioredis'; const c=new IORedis(process.env.REDIS_URL!); const q=new Queue('nexus-smoke-test',{connection:c}); q.add('ping',{ok:true},{removeOnComplete:true}).then(j=>console.log('Queued job:',j.id)).finally(async()=>{await q.close();await c.quit()})"
+npx tsx -e "import 'dotenv/config'; import { Queue } from 'bullmq'; import IORedis from 'ioredis'; const c=new IORedis(process.env.REDIS_URL!); const q=new Queue('contextloop-smoke-test',{connection:c}); q.add('ping',{ok:true},{removeOnComplete:true}).then(j=>console.log('Queued job:',j.id)).finally(async()=>{await q.close();await c.quit()})"
 ```
 
 ### Worker verification
@@ -925,7 +925,7 @@ The chat worker saves success/failure output to PostgreSQL rather than keeping t
 Chat requests use an atomic fixed-window Lua/Redis `INCR` operation keyed by:
 
 ```text
-nexus:chat-rate:<userId>:<projectId>
+contextloop:chat-rate:<userId>:<projectId>
 ```
 
 This prevents concurrent chat submissions from bypassing the chat limit. Redis returns:
@@ -971,7 +971,7 @@ UI polls and displays generated tasks
 Architect generation is limited independently by:
 
 ```text
-nexus:architect-rate:<userId>:<projectId>
+contextloop:architect-rate:<userId>:<projectId>
 ```
 
 This protects the provider and prevents repeated expensive graph runs.
@@ -981,7 +981,7 @@ This protects the provider and prevents repeated expensive graph runs.
 A provider-wide Redis fixed-window limit protects all OpenAI-compatible chat completion calls:
 
 ```text
-nexus:ai-provider:<provider>
+contextloop:ai-provider:<provider>
 ```
 
 This applies to:
@@ -1105,4 +1105,4 @@ The project is substantially more complete, but these points should be stated ac
 
 The strongest claim is:
 
-> Nexus has progressed from a feature-rich AI project-management MVP to a dependency-aware, authorization-hardened, replay-aware, observable, and evaluation-ready project intelligence platform.
+> ContextLoop has progressed from a feature-rich AI project-management MVP to a dependency-aware, authorization-hardened, replay-aware, observable, and evaluation-ready project intelligence platform.

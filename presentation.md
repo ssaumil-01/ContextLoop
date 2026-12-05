@@ -1,4 +1,4 @@
-# Nexus Platform — Presentation
+# ContextLoop Platform — Presentation
 
 > 15-slide technical presentation following the prescribed sequence. Each slide is content-rich and self-contained.
 
@@ -6,7 +6,7 @@
 
 ## Slide 1 — Title
 
-**Nexus Platform: An AI-Augmented Project Management System with Retrieval-Augmented Chat, a LangGraph Architect Agent, and GitHub-Integrated Task Automation**
+**ContextLoop Platform: An AI-Augmented Project Management System with Retrieval-Augmented Chat, a LangGraph Architect Agent, and GitHub-Integrated Task Automation**
 
 - A unified workspace that combines Kanban task management, implementation-plan roadmaps, analytics dashboards, a context-aware AI chat, an autonomous task-generation agent, and a GitHub integration that closes the feedback loop between code commits and project tasks.
 - Built on Next.js 15 (App Router, Server Actions), Drizzle ORM + Supabase Postgres, Qdrant vector DB, Gemini embedding/chat models, and LangGraph state machines.
@@ -83,7 +83,7 @@
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
-│                         NEXUS PLATFORM (Next.js 15)                  │
+│                         CONTEXTLOOP PLATFORM (Next.js 15)            │
 │                                                                      │
 │  ┌────────┐   ┌────────┐   ┌─────────┐   ┌─────────┐  ┌──────────┐   │
 │  │ Board  │   │Roadmap │   │  Chat   │   │  Agent  │  │ Insights │   │
@@ -280,7 +280,7 @@ Tables added: `github_connections` (project ↔ access_token + repo metadata, un
 
 ## Slide 13 — Conclusion
 
-- We have built and verified **Nexus Platform**, a project-management system that operationalizes three ideas rarely combined in a single product: (i) a **single RAG store** serving three semantic domains, (ii) a **LangGraph architect agent** whose critique node reasons against that same retrieval context, and (iii) a **closed commit→task feedback loop** driven by LLM fuzzy matching.
+- We have built and verified **ContextLoop Platform**, a project-management system that operationalizes three ideas rarely combined in a single product: (i) a **single RAG store** serving three semantic domains, (ii) a **LangGraph architect agent** whose critique node reasons against that same retrieval context, and (iii) a **closed commit→task feedback loop** driven by LLM fuzzy matching.
 - The platform removes three specific failure modes observed in current tools — hallucinated task references in chat, duplicate task generation by agents, and manual status maintenance — each backed by a measurable implementation and a demonstrated test case.
 - The implementation is entirely **type-safe TypeScript**, uses a **single-vendor embedding + chat model** (Gemini), and deploys as a standard **Next.js 15 app** with one auxiliary service (Qdrant Cloud).
 - The design demonstrates that **retrieval-augmented memory is not just a chat pattern** — it is equally valuable for agentic planning and for reconciling source code with tracked work. Making a single Qdrant store the shared substrate of all three roles is, we argue, the key architectural contribution of this work.

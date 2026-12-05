@@ -27,12 +27,12 @@ export type GitHubFullIndexJobData = {
 export type GitHubQueueJobData = GitHubPushJobData | GitHubFullIndexJobData;
 
 const globalForQueue = globalThis as unknown as {
-  nexusGitHubQueue?: Queue<GitHubQueueJobData>;
+  contextLoopGitHubQueue?: Queue<GitHubQueueJobData>;
 };
 
 export function getGitHubQueue(): Queue<GitHubQueueJobData> {
-  if (!globalForQueue.nexusGitHubQueue) {
-    globalForQueue.nexusGitHubQueue = new Queue<GitHubQueueJobData>(GITHUB_QUEUE_NAME, {
+  if (!globalForQueue.contextLoopGitHubQueue) {
+    globalForQueue.contextLoopGitHubQueue = new Queue<GitHubQueueJobData>(GITHUB_QUEUE_NAME, {
       connection: getRedisConnection(),
       defaultJobOptions: {
         attempts: 3,
@@ -45,7 +45,7 @@ export function getGitHubQueue(): Queue<GitHubQueueJobData> {
       },
     });
   }
-  return globalForQueue.nexusGitHubQueue;
+  return globalForQueue.contextLoopGitHubQueue;
 }
 
 export async function enqueueGitHubPush(data: GitHubPushJobData) {

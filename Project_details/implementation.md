@@ -1,11 +1,11 @@
-# Project Nexus - End-to-End Implementation Document
+# Project ContextLoop - End-to-End Implementation Document
 
 Date: 19 April 2026
-Repository root: Nexus
+Repository root: ContextLoop
 
 ## 1. Purpose of This Document
 
-This document captures the implemented state of Project Nexus directly from the current codebase. It is written as a full technical reference for report preparation.
+This document captures the implemented state of Project ContextLoop directly from the current codebase. It is written as a full technical reference for report preparation.
 
 It covers:
 - architecture and design decisions
@@ -19,7 +19,7 @@ It covers:
 
 ## 2. Product Scope
 
-Project Nexus is an AI-augmented project management platform that combines:
+Project ContextLoop is an AI-augmented project management platform that combines:
 - project/workspace management
 - kanban task execution
 - contextual AI chat
@@ -790,7 +790,7 @@ start:all behavior (scripts/start-all.mjs):
 
 ## 17. Report-Ready Conclusion
 
-Nexus is already implemented as a multi-module, AI-native project management platform rather than a prototype-only UI. The current codebase demonstrates:
+ContextLoop is already implemented as a multi-module, AI-native project management platform rather than a prototype-only UI. The current codebase demonstrates:
 - real persistence and relational modeling
 - functional auth and team collaboration
 - integrated AI chat, AI planning, and AI-generated analytics

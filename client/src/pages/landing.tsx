@@ -39,7 +39,7 @@ export default function LandingPage() {
               <span className="rounded-xl bg-primary/15 p-2 text-primary">
                 <Sparkles className="h-4 w-4" />
               </span>
-              <span className="text-2xl font-bold tracking-tight">Nexus</span>
+              <span className="text-2xl font-bold tracking-tight">ContextLoop</span>
             </Link>
             <nav className="flex items-center gap-4 sm:gap-5">
               <Link className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground" to="/sign-in">
@@ -70,7 +70,7 @@ export default function LandingPage() {
                 <span className="text-gradient">Ship with confidence.</span>
               </h1>
               <p className="max-w-xl text-base text-muted-foreground sm:text-lg">
-                Nexus combines roadmap intelligence, collaborative boards, and contextual AI into a single fluid workspace for modern teams.
+                ContextLoop combines roadmap intelligence, collaborative boards, and contextual AI into a single fluid workspace for modern teams.
               </p>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link to="/sign-up">

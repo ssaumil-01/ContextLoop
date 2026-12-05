@@ -48,7 +48,7 @@ export async function sendInviteEmail(params: InviteEmailParams): Promise<void> 
     return;
   }
 
-  const subject = `${params.inviterName} invited you to ${params.projectName} on Nexus`;
+  const subject = `${params.inviterName} invited you to ${params.projectName} on ContextLoop`;
   const expires = params.expiresAt.toLocaleDateString('en-US', {
     month: 'long',
     day: 'numeric',
@@ -60,7 +60,7 @@ export async function sendInviteEmail(params: InviteEmailParams): Promise<void> 
       <h2 style="margin:0 0 12px">You've been invited to ${escapeHtml(params.projectName)}</h2>
       <p style="color:#444;line-height:1.5">
         ${escapeHtml(params.inviterName)} has invited you to collaborate on
-        <strong>${escapeHtml(params.projectName)}</strong> in Nexus.
+        <strong>${escapeHtml(params.projectName)}</strong> in ContextLoop.
       </p>
       <p style="margin:24px 0">
         <a href="${params.acceptUrl}"
@@ -80,7 +80,7 @@ export async function sendInviteEmail(params: InviteEmailParams): Promise<void> 
   `;
 
   const text = [
-    `${params.inviterName} invited you to ${params.projectName} on Nexus.`,
+    `${params.inviterName} invited you to ${params.projectName} on ContextLoop.`,
     ``,
     `Accept: ${params.acceptUrl}`,
     ``,

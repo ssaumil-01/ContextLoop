@@ -9,7 +9,7 @@ const connectionString = process.env.DATABASE_URL;
 if (!connectionString) {
   throw new Error(
     'DATABASE_URL is not set. Please add it to your .env file.\n' +
-      'Example: DATABASE_URL="postgresql://user:password@localhost:5432/nexus_db"'
+      'Example: DATABASE_URL="postgresql://user:password@localhost:5432/contextloop_db"'
   );
 }
 

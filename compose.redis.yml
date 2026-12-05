@@ -6,7 +6,7 @@ services:
       - "6379:6379"
     command: redis-server --appendonly yes
     volumes:
-      - nexus-redis-data:/data
+      - contextloop-redis-data:/data
 
 volumes:
-  nexus-redis-data:
+  contextloop-redis-data:

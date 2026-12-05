@@ -40,7 +40,7 @@
 %% Cover Page
 \thispagestyle{empty}
 \begin{center}
-{\Large \bf Project Nexus: AI-Augmented Software Project Management Platform}
+{\Large \bf Project ContextLoop: AI-Augmented Software Project Management Platform}
 
 \vspace*{1.75cm}
 {\large Project report submitted in partial fulfillment\\}
@@ -97,7 +97,7 @@
 \vspace*{1cm}
 \noindent
 \end{center}
-This is to certify that the project entitled ``Project Nexus: AI-Augmented Software Project Management Platform'', submitted by Priyam Garg (Roll No. 23ucs682), Lakshya Dhaka (Roll No. 23ucs632) and Saikiran Phulari (Roll No. 23uec642) in partial fulfillment of the requirement of degree in Bachelor of Technology (B. Tech), is a bonafide record of work carried out by them at the Department of Computer Science and Engineering, The LNM Institute of Information Technology, Jaipur, India, during the academic session 2025--2026 under my supervision and guidance and the same has not been submitted elsewhere for award of any other degree. In my opinion, this report is of standard required for the award of the degree of Bachelor of Technology (B. Tech).
+This is to certify that the project entitled ``Project ContextLoop: AI-Augmented Software Project Management Platform'', submitted by Priyam Garg (Roll No. 23ucs682), Lakshya Dhaka (Roll No. 23ucs632) and Saikiran Phulari (Roll No. 23uec642) in partial fulfillment of the requirement of degree in Bachelor of Technology (B. Tech), is a bonafide record of work carried out by them at the Department of Computer Science and Engineering, The LNM Institute of Information Technology, Jaipur, India, during the academic session 2025--2026 under my supervision and guidance and the same has not been submitted elsewhere for award of any other degree. In my opinion, this report is of standard required for the award of the degree of Bachelor of Technology (B. Tech).
 
 \vspace*{3cm}
 \begin{tabular}{cc}
@@ -108,7 +108,7 @@ Date & \hspace*{5cm} Adviser: Dr. Kanjalochan Jena
 % ACKNOWLEDGEMENTS PAGE
 \chapter*{Acknowledgments}
 \label{ch:ack}
-The authors sincerely thank Dr. Kanjalochan Jena, our project guide, faculty members, and peers for their continuous guidance throughout the design and implementation of Project Nexus. We are grateful to the Department of Computer Science and Engineering, LNMIIT, for providing the academic environment and infrastructure necessary for carrying out this work.
+The authors sincerely thank Dr. Kanjalochan Jena, our project guide, faculty members, and peers for their continuous guidance throughout the design and implementation of Project ContextLoop. We are grateful to the Department of Computer Science and Engineering, LNMIIT, for providing the academic environment and infrastructure necessary for carrying out this work.
 
 We also acknowledge the broader open-source ecosystem whose tools and libraries enabled rapid experimentation and robust implementation, including the maintainers of Next.js, Supabase, Drizzle ORM, Qdrant, and LangGraph. Their publicly available documentation and community support played an important role in reducing development friction and helping us move from conceptual design to a functional, modular system.
 
@@ -117,11 +117,11 @@ Finally, we thank all reviewers and test users who provided practical feedback o
 % Abstract
 \chapter*{Abstract}
 \label{ch:abstract}
-Modern software teams use multiple disconnected tools for task tracking, planning, code collaboration, and decision documentation. This fragmentation often causes context loss, delayed execution, and weak traceability between requirements and implementation. Project Nexus addresses this problem by proposing and implementing an AI-augmented project management platform that unifies project planning, task execution, contextual assistance, collaboration, analytics, and repository intelligence in a single full-stack system.
+Modern software teams use multiple disconnected tools for task tracking, planning, code collaboration, and decision documentation. This fragmentation often causes context loss, delayed execution, and weak traceability between requirements and implementation. Project ContextLoop addresses this problem by proposing and implementing an AI-augmented project management platform that unifies project planning, task execution, contextual assistance, collaboration, analytics, and repository intelligence in a single full-stack system.
 
-The platform is implemented using Next.js and TypeScript, with PostgreSQL (Supabase) and Drizzle ORM for structured persistence, Qdrant for vector retrieval, and a multi-provider AI runtime for conversational and generative workflows. Nexus supports project and task lifecycle management through a Kanban board with event logging, optimistic updates, and realtime synchronization. It also introduces an Architect Agent that decomposes requirement prompts into structured engineering tasks using a Plan-Critique-Finalize workflow. To improve response relevance, the system integrates retrieval over task data, implementation roadmap sections, and indexed repository code chunks.
+The platform is implemented using Next.js and TypeScript, with PostgreSQL (Supabase) and Drizzle ORM for structured persistence, Qdrant for vector retrieval, and a multi-provider AI runtime for conversational and generative workflows. ContextLoop supports project and task lifecycle management through a Kanban board with event logging, optimistic updates, and realtime synchronization. It also introduces an Architect Agent that decomposes requirement prompts into structured engineering tasks using a Plan-Critique-Finalize workflow. To improve response relevance, the system integrates retrieval over task data, implementation roadmap sections, and indexed repository code chunks.
 
-Beyond execution workflows, Nexus includes roadmap generation and versioning, analytics dashboards with AI-generated narrative interpretation, team collaboration through role-based invitations, and GitHub integration for repository indexing, webhook-triggered reindex, and commit-to-task reconciliation. The implemented system demonstrates that AI capabilities become significantly more useful when grounded in project-specific operational context rather than generic prompting.
+Beyond execution workflows, ContextLoop includes roadmap generation and versioning, analytics dashboards with AI-generated narrative interpretation, team collaboration through role-based invitations, and GitHub integration for repository indexing, webhook-triggered reindex, and commit-to-task reconciliation. The implemented system demonstrates that AI capabilities become significantly more useful when grounded in project-specific operational context rather than generic prompting.
 
 The resulting contribution is an end-to-end, modular, extensible software engineering platform that goes beyond traditional Kanban tools by combining collaboration and delivery control with context-aware intelligence. While current limitations remain in authorization hardening consistency and production-level testing depth, the implementation provides a strong foundation for future evolution into a production-grade engineering operations platform.
 
@@ -142,7 +142,7 @@ The resulting contribution is an end-to-end, modular, extensible software engine
 \section{The Area of Work}
 This project lies at the intersection of software project management, intelligent developer tooling, and retrieval-augmented AI systems. Traditional project management platforms are efficient at CRUD operations on tasks but are limited in reasoning support and often disconnected from source code context. Conversely, modern large language model assistants are powerful in generation but often weak in project-specific grounding.
 
-Project Nexus addresses this gap by integrating a structured project workspace with context-aware AI pipelines. The system combines four functional dimensions: (i) execution management through Kanban workflows, (ii) collaborative governance through role-based access and invitation flows, (iii) AI-assisted planning and conversation, and (iv) code-aware automation through repository indexing and webhooks. The architectural direction follows modular decomposition and emphasizes traceability between plans, tasks, and repository changes.
+Project ContextLoop addresses this gap by integrating a structured project workspace with context-aware AI pipelines. The system combines four functional dimensions: (i) execution management through Kanban workflows, (ii) collaborative governance through role-based access and invitation flows, (iii) AI-assisted planning and conversation, and (iv) code-aware automation through repository indexing and webhooks. The architectural direction follows modular decomposition and emphasizes traceability between plans, tasks, and repository changes.
 
 \section{Problem Addressed}
 Software teams commonly face the following operational problems:
@@ -186,15 +186,15 @@ GitHub Projects & Moderate & Limited & Strong & Good code linkage, limited integ
 \hline
 Generic AI assistants & None & Prompt-dependent & Limited & Strong generation, weak persistent workflow memory \\
 \hline
-Project Nexus & Strong & Strong & Strong & Current focus area is production hardening and testing depth \\
+Project ContextLoop & Strong & Strong & Strong & Current focus area is production hardening and testing depth \\
 \hline
 \end{tabular}
-\caption{Comparison of representative existing systems with Project Nexus}
+\caption{Comparison of representative existing systems with Project ContextLoop}
 \label{tab:system-comparison}
 \end{table}
 
 \section{Project Objectives and Contributions}
-The major contributions of Project Nexus are summarized below:
+The major contributions of Project ContextLoop are summarized below:
 
 \begin{enumerate}
 \item A full-stack implementation of an AI-native project management platform with modular architecture.
@@ -221,7 +221,7 @@ Enable team governance & Invitation lifecycle plus owner-admin-member role hiera
 Close loop with repository activity & GitHub OAuth, indexing, and webhook commit matching & Traceable relation between commits and task progress \\
 \hline
 \end{tabular}
-\caption{Project Nexus objectives and implemented outcomes}
+\caption{Project ContextLoop objectives and implemented outcomes}
 \label{tab:intro-objectives}
 \end{table}
 
@@ -232,23 +232,23 @@ Close loop with repository activity & GitHub OAuth, indexing, and webhook commit
 \lhead{\emph{chapter: 02}}
 
 \section{Introduction}
-This chapter reviews prior work relevant to the design of Project Nexus: transformer-based language modeling, retrieval-augmented generation, software architecture modularity, and modern full-stack engineering platforms. The goal is not to reproduce all theory, but to identify design choices that can be translated into practical system architecture.
+This chapter reviews prior work relevant to the design of Project ContextLoop: transformer-based language modeling, retrieval-augmented generation, software architecture modularity, and modern full-stack engineering platforms. The goal is not to reproduce all theory, but to identify design choices that can be translated into practical system architecture.
 
 \section{Foundations in Language Models and Retrieval}
 The transformer architecture introduced in \cite{vaswani2017attention} established the dominant paradigm for sequence modeling and remains foundational for modern assistant systems. Subsequent model scaling and instruction tuning enabled broad capability improvements, as discussed in \cite{openai2023gpt4}.
 
-However, generation quality depends heavily on grounding. Retrieval-Augmented Generation (RAG) formalizes the strategy of augmenting prompts with external knowledge to improve faithfulness and task relevance \cite{lewis2020rag,gao2023retrieval}. Project Nexus adopts this principle by retrieving context from project-native sources instead of relying only on parametric model memory.
+However, generation quality depends heavily on grounding. Retrieval-Augmented Generation (RAG) formalizes the strategy of augmenting prompts with external knowledge to improve faithfulness and task relevance \cite{lewis2020rag,gao2023retrieval}. Project ContextLoop adopts this principle by retrieving context from project-native sources instead of relying only on parametric model memory.
 
 \section{Architectural and DevOps Perspectives}
-Software architecture principles emphasize modular decomposition, explicit interfaces, and maintainable boundaries \cite{bass2021software}. In distributed product development, automation and continuous feedback loops are central to delivery reliability \cite{humble2010continuous}. These principles motivate Nexus decisions such as domain-focused modules, query-layer abstraction, telemetry persistence, and webhook-triggered synchronization.
+Software architecture principles emphasize modular decomposition, explicit interfaces, and maintainable boundaries \cite{bass2021software}. In distributed product development, automation and continuous feedback loops are central to delivery reliability \cite{humble2010continuous}. These principles motivate ContextLoop decisions such as domain-focused modules, query-layer abstraction, telemetry persistence, and webhook-triggered synchronization.
 
 \section{Technology Ecosystem Review}
-Project Nexus uses a modern open-source stack including Next.js for the full-stack runtime \cite{nextjsDocs2026}, Supabase for authentication and managed Postgres integration \cite{supabaseDocs2026}, Drizzle ORM for type-safe relational access \cite{drizzleDocs2026}, Qdrant for vector search \cite{qdrantDocs2026}, LangGraph for graph-driven AI orchestration \cite{langgraphDocs2026}, and DnD Kit for interaction modeling on the task board \cite{dndkitDocs2026}.
+Project ContextLoop uses a modern open-source stack including Next.js for the full-stack runtime \cite{nextjsDocs2026}, Supabase for authentication and managed Postgres integration \cite{supabaseDocs2026}, Drizzle ORM for type-safe relational access \cite{drizzleDocs2026}, Qdrant for vector search \cite{qdrantDocs2026}, LangGraph for graph-driven AI orchestration \cite{langgraphDocs2026}, and DnD Kit for interaction modeling on the task board \cite{dndkitDocs2026}.
 
 \begin{figure}[H]
 \centering
 \fbox{\parbox[c][2.6in][c]{0.9\textwidth}{\centering Placeholder for literature taxonomy diagram\\(to be inserted by authors)}}
-\caption{Literature taxonomy used for Project Nexus design decisions}
+\caption{Literature taxonomy used for Project ContextLoop design decisions}
 \label{fig:literature-taxonomy}
 \end{figure}
 
@@ -256,7 +256,7 @@ Project Nexus uses a modern open-source stack including Next.js for the full-sta
 \centering
 \begin{tabular}{|L{3.2cm}|L{3.2cm}|L{4.0cm}|L{2.7cm}|}
 \hline
-\textbf{Reference Area} & \textbf{Representative Work} & \textbf{Relevance to Nexus} & \textbf{Design Translation} \\
+\textbf{Reference Area} & \textbf{Representative Work} & \textbf{Relevance to ContextLoop} & \textbf{Design Translation} \\
 \hline
 Attention-based sequence modeling & \cite{vaswani2017attention} & Foundation for LLM capability used in chat and agent modules & Prompt-based generation APIs \\
 \hline
@@ -267,7 +267,7 @@ System architecture practice & \cite{bass2021software} & Supports modular and ma
 Delivery automation & \cite{humble2010continuous} & Motivates event-driven consistency and observability & Webhook-triggered indexing and sync \\
 \hline
 \end{tabular}
-\caption{Key literature themes and their influence on Project Nexus}
+\caption{Key literature themes and their influence on Project ContextLoop}
 \label{tab:literature-summary}
 \end{table}
 
@@ -281,7 +281,7 @@ Based on literature and product landscape review, two practical gaps are promine
 \item Most AI assistants are language-rich but workflow-poor from a project-governance perspective.
 \end{enumerate}
 
-Project Nexus positions itself between these extremes by tightly integrating AI assistance with project state, membership rules, and repository signals.
+Project ContextLoop positions itself between these extremes by tightly integrating AI assistance with project state, membership rules, and repository signals.
 
 \chapter{Proposed Work}
 \label{ch:new}
@@ -314,7 +314,7 @@ Project Nexus positions itself between these extremes by tightly integrating AI 
 \begin{figure}[H]
 \centering
 \fbox{\parbox[c][2.8in][c]{0.92\textwidth}{\centering Placeholder for overall architecture diagram\\(client UI, server actions, Postgres, Qdrant, AI providers, GitHub APIs)}}
-\caption{Planned overall architecture diagram for Project Nexus}
+\caption{Planned overall architecture diagram for Project ContextLoop}
 \label{fig:overall-architecture}
 \end{figure}
 
@@ -367,14 +367,14 @@ AI interaction & chat\_messages, chat\_message\_metrics, chat\_rate\_limits, age
 Roadmap and code intelligence & implementation\_plans, github\_connections, github\_indexed\_files & Versioned plans and repo indexing metadata \\
 \hline
 \end{tabular}
-\caption{Relational data model groups in Project Nexus}
+\caption{Relational data model groups in Project ContextLoop}
 \label{tab:data-model-groups}
 \end{table}
 
 \begin{figure}[H]
 \centering
 \fbox{\parbox[c][3.0in][c]{0.92\textwidth}{\centering Placeholder for ER diagram\\(users, projects, tasks, chat, roadmap, invites, github entities)}}
-\caption{Placeholder for entity relationship diagram of Project Nexus}
+\caption{Placeholder for entity relationship diagram of Project ContextLoop}
 \label{fig:er-diagram}
 \end{figure}
 
@@ -437,7 +437,7 @@ Task decomposition is performed through a graph-driven process using planner, cr
 \FloatBarrier
 
 \section{Security and Governance Model}
-Project Nexus uses role hierarchy \texttt{owner $>$ admin $>$ member}. High-risk operations (project deletion, member removal constraints, invitation controls, administrative cleanup) are role-gated. The architecture also includes session-safe redirects and invitation token validation with expiry controls.
+Project ContextLoop uses role hierarchy \texttt{owner $>$ admin $>$ member}. High-risk operations (project deletion, member removal constraints, invitation controls, administrative cleanup) are role-gated. The architecture also includes session-safe redirects and invitation token validation with expiry controls.
 
 \begin{table}[H]
 \centering
@@ -452,7 +452,7 @@ Admin & Elevated operational control & Invite users, revoke invites, remove non-
 Member & Execution access & Create or update tasks, use chat and agent features, view project context \\
 \hline
 \end{tabular}
-\caption{Role model used in Project Nexus}
+\caption{Role model used in Project ContextLoop}
 \label{tab:role-model}
 \end{table}
 
@@ -651,7 +651,7 @@ Repository access security hardening & Planned & Strengthen token handling, perm
 \lhead{\emph{chapter: 05}}
 
 \section{Conclusions}
-Project Nexus demonstrates a practical architecture for AI-augmented project operations. Rather than treating AI as an external chatbot, the system embeds AI workflows into project lifecycle operations: planning, decomposition, execution tracking, and repository feedback. This integration produces a meaningful improvement in operational relevance and decision support.
+Project ContextLoop demonstrates a practical architecture for AI-augmented project operations. Rather than treating AI as an external chatbot, the system embeds AI workflows into project lifecycle operations: planning, decomposition, execution tracking, and repository feedback. This integration produces a meaningful improvement in operational relevance and decision support.
 
 From an engineering perspective, the implementation validates four important principles:
 \begin{enumerate}
@@ -675,7 +675,7 @@ Future enhancements are organized by technical priority:
 \end{enumerate}
 
 \section{Final Remark}
-The completed system is already beyond prototype level in feature coverage and architectural depth. With focused hardening and verification, Project Nexus can evolve into a production-grade intelligent engineering operations platform.
+The completed system is already beyond prototype level in feature coverage and architectural depth. With focused hardening and verification, Project ContextLoop can evolve into a production-grade intelligent engineering operations platform.
 
 %% ----------------------------------------------------------------
 

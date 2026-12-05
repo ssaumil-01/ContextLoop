@@ -133,7 +133,7 @@ export function Sidebar() {
               <Sparkles className="h-4 w-4" />
             </div>
             <div>
-              <h1 className="text-base font-semibold tracking-tight">Nexus</h1>
+              <h1 className="text-base font-semibold tracking-tight">ContextLoop</h1>
               <p className="text-[11px] text-muted-foreground">Project Intelligence</p>
             </div>
           </div>

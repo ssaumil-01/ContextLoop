@@ -38,7 +38,7 @@ export async function sendChatMessage(
     await requireRole(user.id, projectId, 'member');
 
     const rateLimit = await consumeRedisFixedWindowLimit({
-      key: `nexus:chat-rate:${user.id}:${projectId}`,
+      key: `contextloop:chat-rate:${user.id}:${projectId}`,
       limit: RATE_LIMIT_PER_WINDOW,
       windowSeconds: RATE_LIMIT_WINDOW_MINUTES * 60,
     });

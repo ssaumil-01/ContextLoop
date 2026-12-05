@@ -1,13 +1,13 @@
-# Nexus Platform: An AI-Augmented Project Management System
+# ContextLoop Platform: An AI-Augmented Project Management System
 
 **Category:** Project Management • AI Systems • April 2026  
 **Authors:** Priyam Garg, Lakshya Dhaka, Saikiran Phulari  
-**Repository:** `Nexus`  
+**Repository:** `ContextLoop`  
 
 ---
 
 ## Slide 01: Title Slide
-* **Title:** Nexus Platform
+* **Title:** ContextLoop Platform
 * **Subtitle:** An AI-Augmented Project Management System with Retrieval-Augmented Chat, a LangGraph Architect Agent, and GitHub-Integrated Task Automation
 * **Overview:** A unified workspace combining Kanban task management, AI chat, autonomous task generation, and GitHub integration — built on Next.js 15, Qdrant, Gemini embeddings, and LangGraph state machines.
 * **Architecture Diagram:** Shows bidirectional data flow between a central **Qdrant / RAG** store and three surfaces: **Board**, **Chat**, and **Code** (with AI integration).
@@ -217,7 +217,7 @@
 
 ## Slide 14: Conclusion
 * **Section:** Conclusion • 14 / 16
-* **Title:** Nexus unifies what fragmented tools keep apart.
+* **Title:** ContextLoop unifies what fragmented tools keep apart.
 * **Core Pillars:**
   * **Shared RAG Memory (One retrieval store, three domains):** Tasks, implementation plans, and code chunks indexed in a single Qdrant cluster — shared by chat, agent, and commit reconciliation alike.
   * **Agentic Planning (LangGraph critique loop):** The `Plan → Critique → Finalize` graph reasons against the same retrieval context, ensuring generated tasks are novel and grounded — not duplicates of existing backlog items.

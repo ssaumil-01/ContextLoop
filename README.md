@@ -1,4 +1,4 @@
-# Nexus — AI-Augmented Project Management Platform
+# ContextLoop — AI-Augmented Project Management Platform
 
 > A full-stack, AI-native project management platform that unifies Kanban execution, implementation roadmaps, analytics, context-aware AI chat, an autonomous task-generation agent, and GitHub-integrated code intelligence — all powered by a shared retrieval-augmented memory over tasks, plans, and source code.
 
@@ -29,7 +29,7 @@ Built with **React (Vite) · Express · TanStack Query · TypeScript · Supabase
 
 Modern software teams juggle three disconnected surfaces — an **issue tracker**, an **AI assistant**, and the **code repo**. Context never flows between them: AI assistants hallucinate task names, task generators produce duplicate work, and commits don't close tickets.
 
-**Nexus** fixes this by giving its chat, its task-generation agent, and its Kanban board a **single retrieval-augmented memory** spanning the project's tasks, implementation plan, and GitHub source code — and by letting the code repository **write back** into the board through webhook-driven commit-to-task matching.
+**ContextLoop** fixes this by giving its chat, its task-generation agent, and its Kanban board a **single retrieval-augmented memory** spanning the project's tasks, implementation plan, and GitHub source code — and by letting the code repository **write back** into the board through webhook-driven commit-to-task matching.
 
 ---
 

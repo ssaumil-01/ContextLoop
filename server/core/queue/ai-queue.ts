@@ -30,12 +30,12 @@ export type ArchitectAIJobData = {
 export type AIQueueJobData = ChatAIJobData | ArchitectAIJobData;
 
 const globalForQueue = globalThis as unknown as {
-  nexusAIQueue?: Queue<AIQueueJobData>;
+  contextLoopAIQueue?: Queue<AIQueueJobData>;
 };
 
 export function getAIQueue(): Queue<AIQueueJobData> {
-  if (!globalForQueue.nexusAIQueue) {
-    globalForQueue.nexusAIQueue = new Queue<AIQueueJobData>(AI_QUEUE_NAME, {
+  if (!globalForQueue.contextLoopAIQueue) {
+    globalForQueue.contextLoopAIQueue = new Queue<AIQueueJobData>(AI_QUEUE_NAME, {
       connection: getRedisConnection(),
       defaultJobOptions: {
         attempts: 3,
@@ -45,7 +45,7 @@ export function getAIQueue(): Queue<AIQueueJobData> {
       },
     });
   }
-  return globalForQueue.nexusAIQueue;
+  return globalForQueue.contextLoopAIQueue;
 }
 
 export async function enqueueChatJob(data: ChatAIJobData) {

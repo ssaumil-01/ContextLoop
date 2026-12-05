@@ -1,4 +1,4 @@
-# Project Nexus — Progress Report (Code-Synced)
+# Project ContextLoop — Progress Report (Code-Synced)
 
 **Last synced:** 20 April 2026
 **Scope:** `src/`, `drizzle/`, `scripts/`, `package.json`
@@ -182,7 +182,7 @@ Role hierarchy: **owner > admin > member**. Helper: `requireRole(userId, project
 
 ## 8. Status Summary
 
-Project Nexus is in a **strong implementation state** for a major project report:
+Project ContextLoop is in a **strong implementation state** for a major project report:
 
 - Complete cross-module user workflows (auth → project → board → chat → agent → roadmap → insight → team → GitHub).
 - Substantial AI + RAG integration across three semantic domains.

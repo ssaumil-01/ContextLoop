@@ -1,7 +1,7 @@
 import IORedis, { type RedisOptions } from 'ioredis';
 
 const globalForRedis = globalThis as unknown as {
-  nexusRedisConnection?: IORedis;
+  contextLoopRedisConnection?: IORedis;
 };
 
 export function createQueueJobId(prefix: string, ...parts: string[]): string {
@@ -13,15 +13,15 @@ export function getRedisUrl(): string {
 }
 
 export function getRedisConnection(): IORedis {
-  if (!globalForRedis.nexusRedisConnection) {
+  if (!globalForRedis.contextLoopRedisConnection) {
     const options: RedisOptions = {
       maxRetriesPerRequest: null,
       enableReadyCheck: false,
       lazyConnect: false,
     };
-    globalForRedis.nexusRedisConnection = new IORedis(getRedisUrl(), options);
+    globalForRedis.contextLoopRedisConnection = new IORedis(getRedisUrl(), options);
   }
-  return globalForRedis.nexusRedisConnection;
+  return globalForRedis.contextLoopRedisConnection;
 }
 
 export async function checkRedisConnection(timeoutMs = 3000): Promise<boolean> {

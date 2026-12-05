@@ -67,7 +67,7 @@ async function callLLM(
   }
 
   const providerRateLimit = await consumeRedisFixedWindowLimit({
-    key: `nexus:ai-provider:${config.provider}`,
+    key: `contextloop:ai-provider:${config.provider}`,
     limit: Number(process.env.AI_PROVIDER_RATE_LIMIT_REQUESTS || 30),
     windowSeconds: Number(process.env.AI_PROVIDER_RATE_LIMIT_WINDOW_SECONDS || 60),
   });

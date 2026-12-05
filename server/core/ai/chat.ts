@@ -125,7 +125,7 @@ export async function generateChatCompletion(
   const providerLimit = Number(process.env.AI_PROVIDER_RATE_LIMIT_REQUESTS || 30);
   const providerWindowSeconds = Number(process.env.AI_PROVIDER_RATE_LIMIT_WINDOW_SECONDS || 60);
   const providerRateLimit = await consumeRedisFixedWindowLimit({
-    key: `nexus:ai-provider:${provider}`,
+    key: `contextloop:ai-provider:${provider}`,
     limit: providerLimit,
     windowSeconds: providerWindowSeconds,
   });

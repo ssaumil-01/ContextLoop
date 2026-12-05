@@ -6,7 +6,7 @@ const isProduction = process.env.NODE_ENV === 'production';
 const port = Number(process.env.PORT || (isProduction ? 3000 : 3001));
 
 const server = createApp({ serveClient: isProduction }).listen(port, () => {
-  console.log(`Nexus API listening on http://localhost:${port} (${isProduction ? 'production' : 'development'})`);
+  console.log(`ContextLoop API listening on http://localhost:${port} (${isProduction ? 'production' : 'development'})`);
 });
 
 // Architect generation and AI roadmap calls run inside the request; never cut them off.
