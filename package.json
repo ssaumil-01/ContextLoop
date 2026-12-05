@@ -8,7 +8,7 @@
     "start": "tsx server/index.ts --production",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit && tsc -p client --noEmit",
-    "test": "vitest run",
+    "test": "node scripts/test.mjs",
     "queue:worker": "tsx scripts/github-worker.ts",
     "ai:worker": "tsx scripts/ai-worker.ts",
     "db:generate": "drizzle-kit generate",
