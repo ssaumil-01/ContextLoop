@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { MessageItem } from './message-item';
 import type { ChatMessage } from '@/types';
 import { Loader2 } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 
 interface MessageListProps {
   messages: ChatMessage[];
@@ -21,7 +21,7 @@ export function MessageList({ messages, isLoading }: MessageListProps) {
     <div className="soft-scrollbar flex-1 space-y-4 overflow-y-auto p-4 md:p-5">
       <AnimatePresence initial={false}>
         {messages.map((message) => (
-          <motion.div
+          <m.div
             key={message.id}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -29,7 +29,7 @@ export function MessageList({ messages, isLoading }: MessageListProps) {
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
           >
             <MessageItem message={message} />
-          </motion.div>
+          </m.div>
         ))}
       </AnimatePresence>
 

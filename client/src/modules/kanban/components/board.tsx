@@ -30,7 +30,7 @@ import {
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 interface BoardProps {
   projectId: string;
@@ -171,7 +171,7 @@ export function Board({ projectId }: BoardProps) {
           : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 max-w-7xl mx-auto"
       )}>
         {STATUSES.map((status, index) => (
-          <motion.div
+          <m.div
             key={status}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -186,7 +186,7 @@ export function Board({ projectId }: BoardProps) {
                 setIsCreateDialogOpen(true);
               }}
             />
-          </motion.div>
+          </m.div>
         ))}
       </section>
 

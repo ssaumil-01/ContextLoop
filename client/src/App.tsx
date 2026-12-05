@@ -1,13 +1,17 @@
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { PublicOnly, RequireAuth } from '@/components/routing/guards';
 import { PlatformLayout } from '@/components/layout/platform-layout';
-import LandingPage from '@/pages/landing';
-import LoginPage from '@/pages/sign-in';
-import SignUpPage from '@/pages/sign-up';
-import ProjectsDashboardPage from '@/pages/dashboard';
-import RoadmapPage from '@/pages/roadmap';
-import InviteAcceptPage from '@/pages/invite';
-import NotFoundPage from '@/pages/not-found';
+import { PageLoading } from '@/components/shared/page-loading';
+
+// Each page is its own chunk, downloaded when first opened (the app used to be one 2 MB file).
+const LandingPage = lazy(() => import('@/pages/landing'));
+const LoginPage = lazy(() => import('@/pages/sign-in'));
+const SignUpPage = lazy(() => import('@/pages/sign-up'));
+const ProjectsDashboardPage = lazy(() => import('@/pages/dashboard'));
+const RoadmapPage = lazy(() => import('@/pages/roadmap'));
+const InviteAcceptPage = lazy(() => import('@/pages/invite'));
+const NotFoundPage = lazy(() => import('@/pages/not-found'));
 import {
   AgentPage,
   BoardPage,
@@ -19,6 +23,7 @@ import {
 
 export function App() {
   return (
+    <Suspense fallback={<PageLoading fullScreen />}>
     <Routes>
       {/* Middleware matched path prefixes, so unknown sub-paths get the same redirect before the 404. */}
       <Route element={<PublicOnly />}>
@@ -47,5 +52,6 @@ export function App() {
       <Route path="/invite/:token" element={<InviteAcceptPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
+    </Suspense>
   );
 }

@@ -2,7 +2,7 @@ import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { TrendingUp, TrendingDown, LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 interface MetricCardProps {
   label: string;
@@ -40,7 +40,7 @@ export function MetricCard({
   const isNegativeTrend = trend !== undefined && trend < 0;
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
@@ -82,6 +82,6 @@ export function MetricCard({
           </div>
         )}
       </Card>
-    </motion.div>
+    </m.div>
   );
 }

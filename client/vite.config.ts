@@ -29,6 +29,13 @@ export default defineConfig(({ mode }) => {
       strictPort: true, // OAuth redirect URLs are registered for localhost:3000
       proxy: { '/api': proxy, '/auth/callback': proxy },
     },
-    build: { outDir: 'dist', emptyOutDir: true },
+    build: {
+      outDir: 'dist',
+      emptyOutDir: true,
+      rollupOptions: {
+        // React rarely changes: its own chunk stays cached in browsers across app releases.
+        output: { manualChunks: { react: ['react', 'react-dom', 'react-dom/client', 'react-router', 'react-router-dom'] } },
+      },
+    },
   };
 });

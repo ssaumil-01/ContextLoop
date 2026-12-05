@@ -1,11 +1,12 @@
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { matchPath, useLocation, useOutlet } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { Sidebar } from '@/components/layout/sidebar';
 import { Header } from '@/components/layout/header';
 import { useUIStore } from '@/stores/ui-store';
 import { useProjectsStore } from '@/stores/projects-store';
 import { cn } from '@/lib/utils';
+import { PageLoading } from '@/components/shared/page-loading';
 
 export function PlatformLayout() {
   const { sidebarOpen } = useUIStore();
@@ -39,7 +40,7 @@ export function PlatformLayout() {
 
         {/* Page Content */}
         <AnimatePresence mode="wait" initial={false}>
-          <motion.main
+          <m.main
             key={pathname}
             initial={{ opacity: 0, y: 14, filter: 'blur(5px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -47,8 +48,9 @@ export function PlatformLayout() {
             transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
             className="relative flex-1 overflow-auto soft-scrollbar"
           >
-            {outlet}
-          </motion.main>
+            {/* Pages load on first visit; sidebar and header stay while they do. */}
+            <Suspense fallback={<PageLoading />}>{outlet}</Suspense>
+          </m.main>
         </AnimatePresence>
       </div>
     </div>

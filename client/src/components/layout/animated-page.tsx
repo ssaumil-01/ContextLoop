@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 type AnimatedPageProps = {
@@ -9,7 +9,7 @@ type AnimatedPageProps = {
 
 export function AnimatedPage({ children, className, delay = 0 }: AnimatedPageProps) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }}
       animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
       transition={{
@@ -21,13 +21,13 @@ export function AnimatedPage({ children, className, delay = 0 }: AnimatedPagePro
     >
       <div className="page-ambient" />
       <div className="relative z-10 h-full">{children}</div>
-    </motion.div>
+    </m.div>
   );
 }
 
 export function AnimatedCard({ children, className, delay = 0 }: AnimatedPageProps) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
@@ -35,6 +35,6 @@ export function AnimatedCard({ children, className, delay = 0 }: AnimatedPagePro
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

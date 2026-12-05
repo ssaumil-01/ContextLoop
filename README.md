@@ -361,9 +361,7 @@ Enforced on every project endpoint. See [Known Limitations](#known-limitations) 
 
 ## Known Limitations
 
-Still open:
-
-- The client bundle is a single ~2 MB file (no route-level code splitting yet).
+Not tested live: creating the user record on Google sign-in, and the GitHub integration.
 
 ---
 

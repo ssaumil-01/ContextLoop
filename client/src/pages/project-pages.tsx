@@ -1,12 +1,17 @@
+import { lazy } from 'react';
 import { useParams } from 'react-router-dom';
 import { AnimatedPage } from '@/components/layout/animated-page';
-import { AgentContainer } from '@/modules/agent/components/agent-container';
-import { Board } from '@/modules/kanban/components/board';
-import { ChatContainer } from '@/modules/chat/components/chat-container';
-import { CodeBrowser } from '@/modules/github/components/code-browser';
-import { DashboardContainer } from '@/modules/insight/components/dashboard-container';
-import { GithubSettingsSection } from '@/modules/github/components/github-settings-section';
-import { MembersSection } from '@/modules/invites/components/members-section';
+
+// Each feature is its own chunk, so e.g. the board does not download the charts or the code highlighter.
+const AgentContainer = lazy(() => import('@/modules/agent/components/agent-container').then((m) => ({ default: m.AgentContainer })));
+const Board = lazy(() => import('@/modules/kanban/components/board').then((m) => ({ default: m.Board })));
+const ChatContainer = lazy(() => import('@/modules/chat/components/chat-container').then((m) => ({ default: m.ChatContainer })));
+const CodeBrowser = lazy(() => import('@/modules/github/components/code-browser').then((m) => ({ default: m.CodeBrowser })));
+const DashboardContainer = lazy(() => import('@/modules/insight/components/dashboard-container').then((m) => ({ default: m.DashboardContainer })));
+const GithubSettingsSection = lazy(() =>
+  import('@/modules/github/components/github-settings-section').then((m) => ({ default: m.GithubSettingsSection })),
+);
+const MembersSection = lazy(() => import('@/modules/invites/components/members-section').then((m) => ({ default: m.MembersSection })));
 
 // Thin wrappers around the feature containers, one per /projects/:projectId/<page> route.
 const useProjectId = () => useParams<{ projectId: string }>().projectId!;
