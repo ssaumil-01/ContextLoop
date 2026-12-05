@@ -363,7 +363,6 @@ Enforced on every project endpoint. See [Known Limitations](#known-limitations) 
 
 Still open:
 
-- `npm audit` reports 5 moderate findings in `glob`, used only by ESLint 8's cache (not reachable at runtime). Clearing them needs the move to ESLint 9 and its flat config.
 - The client bundle is a single ~2 MB file (no route-level code splitting yet).
 
 ---
