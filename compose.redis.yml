@@ -1,3 +1,6 @@
+# Fixed names, so Docker does not prefix them with the folder name.
+name: contextloop
+
 services:
   redis:
     image: redis:7-alpine
@@ -10,3 +13,4 @@ services:
 
 volumes:
   contextloop-redis-data:
+    name: contextloop-redis-data
