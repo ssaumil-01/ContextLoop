@@ -1,6 +1,10 @@
 import type { Project } from '@/core/db/schema';
 import type { ApiResponse } from '@/types';
 import { getAuthUser, requireRole } from '@/core/auth';
+import { after } from '@/lib/after-response';
+import { deleteAllTaskVectors } from '@/modules/rag/sync';
+import { deleteAllPlanVectors } from '@/modules/rag/plan-sync';
+import { deleteAllCodeChunks } from '@/modules/rag/code-sync';
 import {
   getUserProjects,
   getProjectById,
@@ -72,6 +76,10 @@ export async function deleteProjectAction(projectId: string): Promise<ApiRespons
     const user = await getAuthUser();
     await requireRole(user.id, projectId, 'owner');
     await dbDeleteProject(projectId);
+    // The database cascade does not reach Qdrant: remove the project's search entries too.
+    after(() =>
+      Promise.all([deleteAllTaskVectors(projectId), deleteAllPlanVectors(projectId), deleteAllCodeChunks(projectId)]),
+    );
     return { success: true };
   } catch (error) {
     console.error('Failed to delete project:', error);

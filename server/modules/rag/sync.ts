@@ -45,3 +45,11 @@ export async function deleteTaskVector(taskId: string): Promise<void> {
     points: [taskId],
   });
 }
+
+/** Delete all task vectors of a project (used when the project is deleted). */
+export async function deleteAllTaskVectors(projectId: string): Promise<void> {
+  await ensureCollection();
+  await getQdrantClient().delete(COLLECTION_NAME, {
+    filter: { must: [{ key: 'project_id', match: { value: projectId } }] },
+  });
+}
